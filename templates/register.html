@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShareTube - Register</title>
+    <style>
+        :root {
+            --primary-color: #6a0dad;
+            --secondary-color: #4b0082;
+            --dark-color: #1a1a1a;
+            --light-color: #f8f8f8;
+            --accent-color: #9b59b6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: linear-gradient(to bottom right, var(--dark-color), var(--secondary-color));
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background-color: rgba(26, 26, 26, 0.8);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .logo p {
+            color: var(--light-color);
+            opacity: 0.7;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--light-color);
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--light-color);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Updated styles for the gender dropdown */
+        .form-group select {
+            background-color: #000;  /* Black background */
+            color: #fff;  /* White text color */
+            border: 1px solid #fff;  /* White border for consistency */
+        }
+
+        .form-group select option {
+            background-color: #000;  /* Black background for options */
+            color: #fff;  /* White text color for options */
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: rgba(106, 13, 173, 0.1);
+        }
+        
+        .profile-pic-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .profile-pic-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            margin-bottom: 1rem;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .profile-pic-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-pic-preview i {
+            font-size: 2rem;
+            color: var(--light-color);
+            opacity: 0.5;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        
+        .login-link a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .error {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            .logo h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>ShareTube</h1>
+            <p>Join our community today</p>
+        </div>
+        
+        <form id="registerForm" action="/register" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password</label>
+                <input type="password" id="confirm_password" name="confirm_password" required>
+                <div id="passwordError" class="error"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" min="13" max="120" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                    <option value="prefer_not_to_say">Prefer not to say</option>
+                </select>
+            </div>
+            
+            <div class="profile-pic-container">
+                <div class="profile-pic-preview" id="profilePicPreview">
+                    <i class="fas fa-user"></i>
+                </div>
+                <input type="file" id="profile_pic" name="profile_pic" accept="image/*" style="display: none;">
+                <button type="button" class="btn" onclick="document.getElementById('profile_pic').click()" style="background-color: var(--accent-color); margin-bottom: 1.5rem;">
+                    Upload Profile Picture
+                </button>
+            </div>
+            
+            <button type="submit" class="btn">Register</button>
+        </form>
+        
+        <div class="login-link">
+            Already have an account? <a href="/login">Login here</a>
+        </div>
+    </div>
+
+    <script>
+        // Password confirmation validation
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirm_password');
+        const passwordError = document.getElementById('passwordError');
+        const registerForm = document.getElementById('registerForm');
+        
+        function validatePassword() {
+            if (password.value !== confirmPassword.value) {
+                passwordError.textContent = 'Passwords do not match';
+                return false;
+            } else {
+                passwordError.textContent = '';
+                return true;
+            }
+        }
+        
+        confirmPassword.addEventListener('input', validatePassword);
+        
+        registerForm.addEventListener('submit', function(e) {
+            if (!validatePassword()) {
+                e.preventDefault();
+            }
+        });
+        
+        // Profile picture preview
+        const profilePicInput = document.getElementById('profile_pic');
+        const profilePicPreview = document.getElementById('profilePicPreview');
+        
+        profilePicInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                
+                reader.addEventListener('load', function() {
+                    profilePicPreview.innerHTML = `<img src="${this.result}" alt="Profile Preview">`;
+                });
+                
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>

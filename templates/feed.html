@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShareTube - Feed</title>
+    <style>
+        :root {
+            --primary-color: #6a0dad;
+            --secondary-color: #4b0082;
+            --dark-color: #1a1a1a;
+            --light-color: #f8f8f8;
+            --accent-color: #9b59b6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background-color: var(--primary-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .feed-container {
+            display: flex;
+            flex-direction: column;
+            padding: 1rem 0;
+        }
+
+        .feed-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 1rem;
+        }
+
+        .feed-tab {
+            padding: 0.5rem 1.5rem;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .feed-tab.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .feed-tab:hover:not(.active) {
+            background-color: rgba(106, 13, 173, 0.2);
+        }
+
+        .feed-content {
+            display: none;
+        }
+
+        .feed-content.active {
+            display: block;
+        }
+
+        .video-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+
+        .video-item {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .video-player {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #000;
+            position: relative;
+        }
+
+        .video-player video {
+            width: 100%;
+            display: block;
+        }
+
+        .video-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            max-width: 500px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .video-author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-name {
+            font-weight: bold;
+        }
+
+        .video-caption {
+            margin-top: 0.5rem;
+        }
+
+        .video-actions {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            cursor: pointer;
+            color: var(--light-color);
+            background: none;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .action-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover .action-icon {
+            background-color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .action-count {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .share-options {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            display: none;
+            flex-direction: column;
+            gap: 0.5rem;
+            background-color: rgba(26, 26, 26, 0.9);
+            padding: 1rem;
+            border-radius: 10px;
+            z-index: 10;
+        }
+
+        .share-options.active {
+            display: flex;
+        }
+
+        .share-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .share-option:hover {
+            background-color: rgba(106, 13, 173, 0.3);
+        }
+
+        .comment-section {
+            display: none;
+            margin-top: 1rem;
+            max-width: 500px;
+            margin: 1rem auto 0;
+        }
+
+        .comment-section.active {
+            display: block;
+        }
+
+        .comment-input {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .comment-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border-radius: 20px;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--light-color);
+        }
+
+        .comment-input button {
+            padding: 0 1.5rem;
+            border-radius: 20px;
+            border: none;
+            background-color: var(--primary-color);
+            color: white;
+            cursor: pointer;
+        }
+
+        .comments-list {
+            margin-top: 1rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .comment-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .comment-content {
+            flex: 1;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .comment-text {
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: center;
+            }
+
+            .feed-tabs {
+                gap: 0.5rem;
+            }
+
+            .feed-tab {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">ShareTube</div>
+        <div class="nav-links">
+            <a href="/feed">Home</a>
+            <a href="/upload">Upload</a>
+            <a href="/profile">Profile</a>
+        </div>
+        <div class="profile">
+            <img src="{{ url_for('static', filename='profile_pics/' + current_user.profile_pic) if current_user.profile_pic else 'https://via.placeholder.com/40' }}"
+                alt="Profile" class="profile-pic">
+            <span>{{ current_user.email }}</span>
+        </div>
+    </nav>
+
+    <div class="feed-container">
+        <div class="feed-tabs">
+            <div class="feed-tab active" data-tab="for-you">For You</div>
+            <div class="feed-tab" data-tab="following">Following</div>
+        </div>
+
+        <div class="feed-content active" id="for-you">
+            <div class="video-feed">
+                {% for video in all_videos %}
+                <div class="video-item">
+                    <div class="video-player">
+                        <video controls>
+                            <source src="{{ url_for('static', filename='videos/' + video.video_path) }}"
+                                type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-author">
+                            <a href="{{ url_for('profile', user_id=video.user.id) }}"
+                                style="display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: inherit;">
+                                <img src="{{ url_for('static', filename='profile_pics/' + video.user.profile_pic) if video.user.profile_pic else 'https://via.placeholder.com/40' }}"
+                                    alt="Author" class="author-avatar">
+                                <span class="author-name">{{ video.user.email.split('@')[0] }}</span>
+                            </a>
+                        </div>
+                        <div class="video-caption">{{ video.caption }}</div>
+                        <div class="video-actions">
+                            <button class="action-btn like-btn" data-video-id="{{ video.id }}">
+                                <div class="action-icon">
+                                    <i class="far fa-heart"></i>
+                                </div>
+                                <span class="action-count">{{ video.likes.count }}</span>
+                            </button>
+                            <button class="action-btn comment-btn">
+                                <div class="action-icon">
+                                    <i class="far fa-comment"></i>
+                                </div>
+                                <span class="action-count">{{ video.comments|length }}</span>
+                            </button>
+                            <button class="action-btn share-btn">
+                                <div class="action-icon">
+                                    <i class="fas fa-share"></i>
+                                </div>
+                                <span class="action-count">Share</span>
+                            </button>
+                        </div>
+
+                        <div class="share-options">
+                            <div class="share-option" onclick="copyVideoLink('{{ video.id }}')">
+                                <i class="fas fa-link"></i> Copy Link
+                            </div>
+                            <div class="share-option">
+                                <i class="fab fa-facebook"></i> Facebook
+                            </div>
+                            <div class="share-option">
+                                <i class="fab fa-twitter"></i> Twitter
+                            </div>
+                            <div class="share-option">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </div>
+                        </div>
+
+                        <div class="comment-section">
+                            <div class="comments-list">
+                                {% for comment in video.comments %}
+                                <div class="comment-item">
+                                    <img src="{{ url_for('static', filename='profile_pics/' + comment.user.profile_pic) if comment.user.profile_pic else 'https://via.placeholder.com/30' }}"
+                                        alt="Commenter" class="comment-avatar">
+                                    <div class="comment-content">
+                                        <div class="comment-author">{{ comment.user.email.split('@')[0] }}</div>
+                                        <div class="comment-text">{{ comment.text }}</div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            <div class="comment-input">
+                                <input type="text" placeholder="Add a comment..." class="comment-text-input">
+                                <button class="comment-submit-btn" data-video-id="{{ video.id }}">Post</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="feed-content" id="following">
+            <div class="video-feed">
+                {% for video in following_videos %}
+                <div class="video-item">
+                    <div class="video-player">
+                        <video controls>
+                            <source src="{{ url_for('static', filename='videos/' + video.video_path) }}"
+                                type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-author">
+                            <img src="{{ url_for('static', filename='profile_pics/' + video.user.profile_pic) if video.user.profile_pic else 'https://via.placeholder.com/40' }}"
+                                alt="Author" class="author-avatar">
+                            <span class="author-name">{{ video.user.email.split('@')[0] }}</span>
+                        </div>
+                        <div class="video-caption">{{ video.caption }}</div>
+                        <div class="video-actions">
+                            <button class="action-btn like-btn" data-video-id="{{ video.id }}">
+                                <div class="action-icon">
+                                    <i class="far fa-heart"></i>
+                                </div>
+                                <span class="action-count">{{ video.likes.count }}</span>
+                            </button>
+                            <button class="action-btn comment-btn">
+                                <div class="action-icon">
+                                    <i class="far fa-comment"></i>
+                                </div>
+                                <span class="action-count">{{ video.comments|length }}</span>
+                            </button>
+                            <button class="action-btn share-btn">
+                                <div class="action-icon">
+                                    <i class="fas fa-share"></i>
+                                </div>
+                                <span class="action-count">Share</span>
+                            </button>
+                        </div>
+
+                        <div class="share-options">
+                            <div class="share-option" onclick="copyVideoLink('{{ video.id }}')">
+                                <i class="fas fa-link"></i> Copy Link
+                            </div>
+                            <div class="share-option">
+                                <i class="fab fa-facebook"></i> Facebook
+                            </div>
+                            <div class="share-option">
+                                <i class="fab fa-twitter"></i> Twitter
+                            </div>
+                            <div class="share-option">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </div>
+                        </div>
+
+                        <div class="comment-section">
+                            <div class="comments-list">
+                                {% for comment in video.comments %}
+                                <div class="comment-item">
+                                    <img src="{{ url_for('static', filename='profile_pics/' + comment.user.profile_pic) if comment.user.profile_pic else 'https://via.placeholder.com/30' }}"
+                                        alt="Commenter" class="comment-avatar">
+                                    <div class="comment-content">
+                                        <div class="comment-author">{{ comment.user.email.split('@')[0] }}</div>
+                                        <div class="comment-text">{{ comment.text }}</div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            <div class="comment-input">
+                                <input type="text" placeholder="Add a comment..." class="comment-text-input">
+                                <button class="comment-submit-btn" data-video-id="{{ video.id }}">Post</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div style="text-align: center; padding: 2rem; color: rgba(255, 255, 255, 0.6);">
+                    <p>You're not following anyone yet. Discover creators to see their videos here!</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        document.querySelectorAll('.feed-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.feed-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.feed-content').forEach(c => c.classList.remove('active'));
+
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Like button functionality
+        document.querySelectorAll('.like-btn').forEach(btn => {
+            btn.addEventListener('click', async function () {
+                const videoId = this.dataset.videoId;
+                const icon = this.querySelector('i');
+                const countElement = this.querySelector('.action-count');
+
+                try {
+                    const response = await fetch('/like_video', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ video_id: videoId }),
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        if (data.action === 'liked') {
+                            icon.classList.replace('far', 'fas');
+                            icon.style.color = '#ff0000';
+                            countElement.textContent = parseInt(countElement.textContent) + 1;
+                        } else {
+                            icon.classList.replace('fas', 'far');
+                            icon.style.color = '';
+                            countElement.textContent = parseInt(countElement.textContent) - 1;
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                }
+            });
+        });
+
+        // Comment button functionality
+        document.querySelectorAll('.comment-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const commentSection = this.closest('.video-item').querySelector('.comment-section');
+                commentSection.classList.toggle('active');
+            });
+        });
+
+        // Share button functionality
+        document.querySelectorAll('.share-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const shareOptions = this.closest('.video-item').querySelector('.share-options');
+                shareOptions.classList.toggle('active');
+            });
+        });
+
+        // Comment submission
+        document.querySelectorAll('.comment-submit-btn').forEach(btn => {
+            btn.addEventListener('click', async function () {
+                const videoId = this.dataset.videoId;
+                const input = this.previousElementSibling;
+                const commentText = input.value.trim();
+
+                if (commentText) {
+                    try {
+                        const response = await fetch('/add_comment', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                video_id: videoId,
+                                text: commentText
+                            }),
+                        });
+
+                        const data = await response.json();
+
+                        if (data.success) {
+                            input.value = '';
+                            // In a real app, you would update the comments list here
+                            location.reload(); // Simple refresh for now
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                    }
+                }
+            });
+        });
+
+        // Close share options when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.share-btn') && !e.target.closest('.share-options')) {
+                document.querySelectorAll('.share-options').forEach(el => {
+                    el.classList.remove('active');
+                });
+            }
+        });
+
+        // Copy video link to clipboard
+        function copyVideoLink(videoId) {
+            const link = `${window.location.origin}/video/${videoId}`;
+            navigator.clipboard.writeText(link).then(() => {
+                alert('Link copied to clipboard!');
+            });
+        }
+    </script>
+</body>
+
+</html>
