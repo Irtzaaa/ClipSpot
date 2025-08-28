@@ -3,326 +3,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ShareTube - Upload</title>
-    <style>
-        :root {
-            --primary-color: #6a0dad;
-            --secondary-color: #4b0082;
-            --dark-color: #1a1a1a;
-            --light-color: #f8f8f8;
-            --accent-color: #9b59b6;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background-color: var(--dark-color);
-            color: var(--light-color);
-            min-height: 100vh;
-        }
-        
-        .navbar {
-            background-color: var(--primary-color);
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: white;
-        }
-        
-        .nav-links {
-            display: flex;
-            gap: 1.5rem;
-        }
-        
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-        }
-        
-        .nav-links a:hover {
-            text-decoration: underline;
-        }
-        
-        .profile {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .profile-pic {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-        
-        .container {
-            padding: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .creator-section {
-            background-color: rgba(106, 13, 173, 0.1);
-            border: 1px solid var(--primary-color);
-            border-radius: 8px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            text-align: center;
-        }
-        
-        .creator-section h2 {
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-        }
-        
-        .creator-section p {
-            margin-bottom: 1.5rem;
-            line-height: 1.6;
-        }
-        
-        .btn {
-            padding: 0.8rem 1.5rem;
-            border: none;
-            border-radius: 5px;
-            background-color: var(--primary-color);
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-        
-        .btn:hover {
-            background-color: var(--secondary-color);
-            transform: translateY(-2px);
-        }
-        
-        .upload-form {
-            background-color: rgba(26, 26, 26, 0.8);
-            padding: 2rem;
-            border-radius: 8px;
-            margin-bottom: 2rem;
-            display: {% if is_creator %}block{% else %}none{% endif %};
-        }
-        
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: var(--light-color);
-        }
-        
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 0.8rem;
-            border: none;
-            border-radius: 5px;
-            background-color: rgba(255, 255, 255, 0.1);
-            color: var(--light-color);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        
-        .form-group textarea {
-            min-height: 100px;
-            resize: vertical;
-        }
-        
-        .form-group input:focus, .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            background-color: rgba(106, 13, 173, 0.1);
-        }
-        
-        .videos-container {
-            margin-top: 2rem;
-        }
-        
-        .videos-container h2 {
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-            border-bottom: 1px solid var(--primary-color);
-            padding-bottom: 0.5rem;
-        }
-        
-        .video-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-        
-        .video-card {
-            background-color: rgba(26, 26, 26, 0.8);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        
-        .video-thumbnail {
-            width: 100%;
-            height: 180px;
-            background-color: #000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .video-thumbnail video {
-            max-width: 100%;
-            max-height: 100%;
-        }
-        
-        .video-info {
-            padding: 1rem;
-        }
-        
-        .video-caption {
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-        }
-        
-        .video-date {
-            font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.6);
-        }
-        
-        .no-videos {
-            text-align: center;
-            padding: 2rem;
-            color: rgba(255, 255, 255, 0.6);
-        }
-        
-        .flash-message {
-            padding: 1rem;
-            margin-bottom: 1rem;
-            border-radius: 5px;
-        }
-        
-        .flash-success {
-            background-color: rgba(46, 204, 113, 0.2);
-            border: 1px solid #2ecc71;
-            color: #2ecc71;
-        }
-        
-        .flash-error {
-            background-color: rgba(231, 76, 60, 0.2);
-            border: 1px solid #e74c3c;
-            color: #e74c3c;
-        }
-        
-        @media (max-width: 768px) {
-            .navbar {
-                flex-direction: column;
-                gap: 1rem;
-                padding: 1rem;
-            }
-            
-            .nav-links {
-                flex-direction: column;
-                gap: 0.5rem;
-                align-items: center;
-            }
-            
-            .container {
-                padding: 1rem;
-            }
-            
-            .creator-section, .upload-form {
-                padding: 1.5rem;
-            }
-        }
-    </style>
+    <title>ClipSpot - Upload</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
-<body>
-    <nav class="navbar">
-        <div class="logo">ShareTube</div>
-        <div class="nav-links">
-            <a href="/feed">Home</a>
-            <a href="/upload">Upload</a>
-            <a href="profile">Profile</a>
-        </div>
-        <div class="profile">
-            <img src="{{ url_for('static', filename='profile_pics/' + current_user.profile_pic) if current_user.profile_pic else 'https://via.placeholder.com/40' }}" alt="Profile" class="profile-pic">
-            <span>{{ current_user.email }}</span>
-        </div>
-    </nav>
-    
-    <div class="container">
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="flash-message flash-{{ category }}">{{ message }}</div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
-        
-        {% if not is_creator %}
-        <div class="creator-section">
-            <h2>Become a Creator</h2>
-            <p>By becoming a creator, you agree to our Terms of Service and Privacy Policy. 
-               As a creator, you'll be able to upload videos and share them with the ShareTube community.</p>
-            <form method="POST">
-                <button type="submit" name="become_creator" class="btn">Yes, I want to become a creator</button>
-            </form>
-        </div>
-        {% endif %}
-        
-        <div class="upload-form">
-            <h2>Upload a Video</h2>
-            <form method="POST" enctype="multipart/form-data">
-                <div class="form-group">
-                    <label for="video">Select Video</label>
-                    <input type="file" id="video" name="video" accept="video/*" required>
+<body class="min-h-screen bg-gradient-to-br from-amber-900 via-red-900 to-maroon-900 text-white">
+    <div class="flex">
+        <!-- Sidebar Navbar -->
+        <nav class="w-64 bg-white/10 backdrop-blur-lg h-screen sticky top-0 p-6 flex flex-col justify-between transition-all duration-300 lg:w-20 lg:hover:w-64 group">
+            <div>
+                <div class="logo text-2xl font-bold text-amber-300 mb-8">ClipSpot</div>
+                <div class="nav-links flex flex-col gap-4">
+                    <a href="/feed" class="text-amber-200 hover:text-amber-300 transition-colors duration-200 flex items-center gap-2">
+                        <i class="fas fa-home"></i>
+                        <span class="lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">Home</span>
+                    </a>
+                    <a href="/upload" class="text-amber-200 hover:text-amber-300 transition-colors duration-200 flex items-center gap-2">
+                        <i class="fas fa-upload"></i>
+                        <span class="lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">Upload</span>
+                    </a>
+                    <a href="/profile" class="text-amber-200 hover:text-amber-300 transition-colors duration-200 flex items-center gap-2">
+                        <i class="fas fa-user"></i>
+                        <span class="lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">Profile</span>
+                    </a>
                 </div>
-                
-                <div class="form-group">
-                    <label for="caption">Caption</label>
-                    <textarea id="caption" name="caption" placeholder="Enter a caption for your video..." required></textarea>
-                </div>
-                
-                <button type="submit" name="upload_video" class="btn">Upload Video</button>
-            </form>
-        </div>
-        
-        <div class="videos-container">
-            <h2>Your Videos</h2>
-            {% if videos %}
-            <div class="video-list">
-                {% for video in videos %}
-                <div class="video-card">
-                    <div class="video-thumbnail">
-                        <video controls>
-                            <source src="{{ url_for('static', filename='videos/' + video[2]) }}" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-                    <div class="video-info">
-                        <div class="video-caption">{{ video[1] }}</div>
-                        <div class="video-date">Uploaded on {{ video[3] }}</div>
-                    </div>
-                </div>
-                {% endfor %}
             </div>
-            {% else %}
-            <div class="no-videos">
-                <p>You haven't uploaded any videos yet.</p>
+            <div class="profile flex items-center gap-2">
+                <img src="{{ url_for('static', filename='profile_pics/' + current_user.profile_pic) if current_user.profile_pic else 'https://via.placeholder.com/40' }}"
+                    alt="Profile" class="w-10 h-10 rounded-full object-cover">
+                <span class="text-amber-200 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">{{ current_user.email }}</span>
             </div>
-            {% endif %}
+        </nav>
+
+        <!-- Main Content -->
+        <div class="flex-1 p-4 lg:p-8">
+            <div class="container max-w-5xl mx-auto flex flex-col lg:flex-row gap-6">
+                <!-- Upload Section -->
+                <div class="flex-1 bg-white/10 backdrop-blur-lg rounded-lg p-6 shadow-lg transition-all duration-300 hover:shadow-2xl">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="flash-message p-4 mb-4 rounded-lg {% if category == 'success' %}bg-green-500/20 border border-green-500 text-green-400{% else %}bg-red-500/20 border border-red-500 text-red-400{% endif %}">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+
+                    {% if not is_creator %}
+                    <div class="creator-section text-center">
+                        <h2 class="text-xl font-semibold text-amber-300 mb-4">Become a Creator</h2>
+                        <p class="text-amber-200/70 mb-6">By becoming a creator, you agree to our Terms of Service and Privacy Policy. As a creator, you'll be able to upload videos and share them with the ClipSpot community.</p>
+                        <form method="POST">
+                            <button type="submit" name="become_creator" class="px-6 py-3 bg-amber-600 text-white font-semibold rounded-lg hover:bg-amber-700 transition-all duration-200 flex items-center gap-2 mx-auto">
+                                <i class="fas fa-user-plus"></i> Yes, I want to become a creator
+                            </button>
+                        </form>
+                    </div>
+                    {% else %}
+                    <div class="upload-form">
+                        <h2 class="text-xl font-semibold text-amber-300 mb-4">Upload a Video</h2>
+                        <form method="POST" enctype="multipart/form-data" class="space-y-6">
+                            <div class="form-group">
+                                <label for="video" class="block text-sm font-medium text-amber-100 mb-2">Select Video</label>
+                                <input type="file" id="video" name="video" accept="video/*" required class="w-full px-4 py-3 bg-white/5 border border-amber-500/30 rounded-lg text-white focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all duration-200">
+                            </div>
+                            <div class="form-group">
+                                <label for="caption" class="block text-sm font-medium text-amber-100 mb-2">Caption</label>
+                                <textarea id="caption" name="caption" placeholder="Enter a caption for your video..." required class="w-full px-4 py-3 bg-white/5 border border-amber-500/30 rounded-lg text-white focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all duration-200 min-h-[100px] resize-y"></textarea>
+                            </div>
+                            <button type="submit" name="upload_video" class="w-full py-3 bg-gradient-to-r from-amber-600 to-red-800 text-white font-semibold rounded-lg hover:from-amber-700 hover:to-red-900 transition-all duration-200 transform hover:-translate-y-1">
+                                <i class="fas fa-upload mr-2"></i> Upload Video
+                            </button>
+                        </form>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Videos Section -->
+                <div class="lg:w-80 bg-white/10 backdrop-blur-lg rounded-lg p-6 shadow-lg transition-all duration-300 hover:shadow-2xl">
+                    <h2 class="text-xl font-semibold text-amber-300 mb-4 pb-2 border-b border-amber-500/30">Your Videos</h2>
+                    {% if videos %}
+                    <div class="video-list flex lg:flex-col gap-4 overflow-x-auto lg:overflow-x-visible lg:max-h-[calc(100vh-200px)] lg:overflow-y-auto snap-x snap-mandatory">
+                        {% for video in videos %}
+                        <div class="video-card bg-white/5 rounded-lg overflow-hidden min-w-[250px] lg:min-w-0 snap-center">
+                            <div class="video-thumbnail aspect-video">
+                                <video controls class="w-full h-full object-cover">
+                                    <source src="{{ url_for('static', filename='videos/' + video[2]) }}" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="video-info p-4">
+                                <div class="video-caption font-semibold text-amber-200 line-clamp-2 mb-2">{{ video[1] }}</div>
+                                <div class="video-date text-sm text-amber-200/60">Uploaded on {{ video[3] }}</div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="no-videos text-center p-4 text-amber-200/60">
+                        <p>You haven't uploaded any videos yet.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
         </div>
     </div>
 </body>

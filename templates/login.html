@@ -3,162 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ShareTube - Login</title>
-    <style>
-        :root {
-            --primary-color: #6a0dad;
-            --secondary-color: #4b0082;
-            --dark-color: #1a1a1a;
-            --light-color: #f8f8f8;
-            --accent-color: #9b59b6;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background-color: var(--dark-color);
-            color: var(--light-color);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-image: linear-gradient(to bottom right, var(--dark-color), var(--secondary-color));
-        }
-        
-        .container {
-            width: 90%;
-            max-width: 500px;
-            background-color: rgba(26, 26, 26, 0.8);
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(10px);
-        }
-        
-        .logo {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-        
-        .logo h1 {
-            color: var(--primary-color);
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .logo p {
-            color: var(--light-color);
-            opacity: 0.7;
-        }
-        
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: var(--light-color);
-        }
-        
-        .form-group input {
-            width: 100%;
-            padding: 0.8rem;
-            border: none;
-            border-radius: 5px;
-            background-color: rgba(255, 255, 255, 0.1);
-            color: var(--light-color);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        
-        .form-group input:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            background-color: rgba(106, 13, 173, 0.1);
-        }
-        
-        .btn {
-            width: 100%;
-            padding: 0.8rem;
-            border: none;
-            border-radius: 5px;
-            background-color: var(--primary-color);
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .btn:hover {
-            background-color: var(--secondary-color);
-            transform: translateY(-2px);
-        }
-        
-        .register-link {
-            text-align: center;
-            margin-top: 1.5rem;
-        }
-        
-        .register-link a {
-            color: var(--accent-color);
-            text-decoration: none;
-        }
-        
-        .register-link a:hover {
-            text-decoration: underline;
-        }
-        
-        .error {
-            color: #e74c3c;
-            font-size: 0.9rem;
-            margin-top: 0.5rem;
-            text-align: center;
-        }
-        
-        @media (max-width: 480px) {
-            .container {
-                padding: 1.5rem;
-            }
-            
-            .logo h1 {
-                font-size: 2rem;
-            }
-        }
-    </style>
+    <title>ClipSpot - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
-<body>
-    <div class="container">
-        <div class="logo">
-            <h1>ShareTube</h1>
-            <p>Welcome back to our community</p>
+<body class="min-h-screen bg-gradient-to-br from-amber-900 via-red-900 to-maroon-900 flex items-center justify-center p-4">
+    <div class="container w-full max-w-md bg-white/10 backdrop-blur-lg rounded-2xl shadow-2xl p-8 transition-all duration-300 hover:shadow-3xl">
+        <div class="logo text-center mb-8">
+            <h1 class="text-4xl font-bold text-amber-300 tracking-tight">ClipSpot</h1>
+            <p class="text-amber-200/70 mt-2">Welcome back to our community</p>
         </div>
-        
+
         {% if error %}
-        <div class="error">{{ error }}</div>
+        <div class="error text-red-400 text-sm text-center mt-2">{{ error }}</div>
         {% endif %}
-        
-        <form action="/login" method="POST">
+
+        <form action="/login" method="POST" class="space-y-6">
             <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
+                <label for="email" class="block text-sm font-medium text-amber-100 mb-2">Email</label>
+                <input type="email" id="email" name="email" required class="w-full px-4 py-3 bg-white/5 border border-amber-500/30 rounded-lg text-white focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all duration-200 placeholder:text-amber-300/50">
             </div>
-            
+
             <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" required>
+                <label for="password" class="block text-sm font-medium text-amber-100 mb-2">Password</label>
+                <input type="password" id="password" name="password" required class="w-full px-4 py-3 bg-white/5 border border-amber-500/30 rounded-lg text-white focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all duration-200 placeholder:text-amber-300/50">
             </div>
-            
-            <button type="submit" class="btn">Login</button>
+
+            <button type="submit" class="w-full py-3 bg-gradient-to-r from-amber-600 to-red-800 text-white font-semibold rounded-lg hover:from-amber-700 hover:to-red-900 transition-all duration-300 transform hover:-translate-y-1">Login</button>
         </form>
-        
-        <div class="register-link">
-            Don't have an account? <a href="/register">Register here</a>
+
+        <div class="register-link text-center mt-6">
+            <p class="text-amber-200">Don't have an account? <a href="/register" class="text-amber-400 hover:text-amber-300 transition-colors duration-200">Register here</a></p>
         </div>
     </div>
 </body>

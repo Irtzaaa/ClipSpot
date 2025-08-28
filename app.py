@@ -19,7 +19,7 @@ app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 def init_db():
-    conn = sqlite3.connect('sharetube.db')
+    conn = sqlite3.connect('ClipSpot.db')
     cursor = conn.cursor()
     
     # Create users table

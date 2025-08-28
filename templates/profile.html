@@ -3,405 +3,160 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ShareTube - Profile</title>
-    <style>
-        :root {
-            --primary-color: #6a0dad;
-            --secondary-color: #4b0082;
-            --dark-color: #1a1a1a;
-            --light-color: #f8f8f8;
-            --accent-color: #9b59b6;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background-color: var(--dark-color);
-            color: var(--light-color);
-        }
-        
-        .navbar {
-            background-color: var(--primary-color);
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: white;
-        }
-        
-        .nav-links {
-            display: flex;
-            gap: 1.5rem;
-        }
-        
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-        }
-        
-        .nav-links a:hover {
-            text-decoration: underline;
-        }
-        
-        .profile {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .profile-pic {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-        
-        .profile-container {
-            padding: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .profile-header {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin-bottom: 2rem;
-            text-align: center;
-        }
-        
-        .profile-avatar {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid var(--primary-color);
-            margin-bottom: 1rem;
-        }
-        
-        .profile-name {
-            font-size: 1.8rem;
-            margin-bottom: 0.5rem;
-            color: var(--light-color);
-        }
-        
-        .profile-stats {
-            display: flex;
-            gap: 2rem;
-            margin-bottom: 1.5rem;
-        }
-        
-        .stat-item {
-            text-align: center;
-        }
-        
-        .stat-number {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary-color);
-        }
-        
-        .stat-label {
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.7);
-        }
-        
-        .profile-actions {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-        
-        .btn {
-            padding: 0.8rem 1.5rem;
-            border-radius: 5px;
-            border: none;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-        
-        .btn-primary {
-            background-color: var(--primary-color);
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            background-color: var(--secondary-color);
-            transform: translateY(-2px);
-        }
-        
-        .btn-outline {
-            background-color: transparent;
-            border: 1px solid var(--primary-color);
-            color: var(--primary-color);
-        }
-        
-        .btn-outline:hover {
-            background-color: rgba(106, 13, 173, 0.1);
-        }
-        
-        .btn-danger {
-            background-color: #e74c3c;
-            color: white;
-        }
-        
-        .btn-danger:hover {
-            background-color: #c0392b;
-        }
-        
-        .videos-container {
-            margin-top: 2rem;
-        }
-        
-        .videos-title {
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-            color: var(--primary-color);
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid var(--primary-color);
-        }
-        
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1rem;
-        }
-        
-        .video-card {
-            position: relative;
-            border-radius: 8px;
-            overflow: hidden;
-            background-color: rgba(26, 26, 26, 0.8);
-            transition: transform 0.3s ease;
-        }
-        
-        .video-card:hover {
-            transform: scale(1.02);
-        }
-        
-        .video-thumbnail {
-            width: 100%;
-            height: 0;
-            padding-bottom: 177.78%; /* 16:9 aspect ratio */
-            position: relative;
-            background-color: #000;
-        }
-        
-        .video-thumbnail video {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        
-        .video-info {
-            padding: 1rem;
-        }
-        
-        .video-caption {
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-        
-        .video-stats {
-            display: flex;
-            gap: 1rem;
-            font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.6);
-        }
-        
-        .no-videos {
-            text-align: center;
-            padding: 3rem;
-            color: rgba(255, 255, 255, 0.6);
-        }
-        
-        @media (max-width: 768px) {
-            .navbar {
-                flex-direction: column;
-                gap: 1rem;
-                padding: 1rem;
-            }
-            
-            .nav-links {
-                flex-direction: column;
-                gap: 0.5rem;
-                align-items: center;
-            }
-            
-            .profile-container {
-                padding: 1rem;
-            }
-            
-            .profile-stats {
-                gap: 1rem;
-            }
-            
-            .profile-actions {
-                flex-direction: column;
-                gap: 0.5rem;
-            }
-            
-            .video-grid {
-                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            }
-        }
-    </style>
+    <title>ClipSpot - Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
-<body>
-    <nav class="navbar">
-        <div class="logo">ShareTube</div>
-        <div class="nav-links">
-            <a href="/feed">Home</a>
-            <a href="/upload">Upload</a>
-            <a href="/profile">Profile</a>
-        </div>
-        <div class="profile">
-            <img src="{{ url_for('static', filename='profile_pics/' + current_user.profile_pic) if current_user.profile_pic else 'https://via.placeholder.com/40' }}" alt="Profile" class="profile-pic">
-            <span>{{ current_user.email }}</span>
-        </div>
-    </nav>
-    
-    <div class="profile-container">
-        <div class="profile-header">
-            <img src="{{ url_for('static', filename='profile_pics/' + current_user.profile_pic) if current_user.profile_pic else 'https://via.placeholder.com/120' }}" alt="Profile" class="profile-avatar">
-            <h1 class="profile-name">{{ current_user.email.split('@')[0] }}</h1>
-            
-            <div class="profile-stats">
-                <div class="stat-item">
-                    <div class="stat-number">{{ total_likes }}</div>
-                    <div class="stat-label">Likes</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">{{ total_followers }}</div>
-                    <div class="stat-label">Followers</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">{{ videos|length }}</div>
-                    <div class="stat-label">Videos</div>
+<body class="min-h-screen bg-gradient-to-br from-amber-900 via-red-900 to-maroon-900 text-white">
+    <div class="flex">
+        <!-- Sidebar Navbar -->
+        <nav class="w-64 bg-white/10 backdrop-blur-lg h-screen sticky top-0 p-6 flex flex-col justify-between transition-all duration-300 lg:w-20 lg:hover:w-64 group">
+            <div>
+                <div class="logo text-2xl font-bold text-amber-300 mb-8">ClipSpot</div>
+                <div class="nav-links flex flex-col gap-4">
+                    <a href="/feed" class="text-amber-200 hover:text-amber-300 transition-colors duration-200 flex items-center gap-2">
+                        <i class="fas fa-home"></i>
+                        <span class="lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">Home</span>
+                    </a>
+                    <a href="/upload" class="text-amber-200 hover:text-amber-300 transition-colors duration-200 flex items-center gap-2">
+                        <i class="fas fa-upload"></i>
+                        <span class="lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">Upload</span>
+                    </a>
+                    <a href="/profile" class="text-amber-200 hover:text-amber-300 transition-colors duration-200 flex items-center gap-2">
+                        <i class="fas fa-user"></i>
+                        <span class="lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">Profile</span>
+                    </a>
                 </div>
             </div>
-            
-            <div class="profile-actions">
-                {% if is_own_profile %}
-                    <a href="/upload" class="btn btn-primary">
-                        <i class="fas fa-upload"></i> Upload Video
-                    </a>
-                    <a href="/logout" class="btn btn-danger">
-                        <i class="fas fa-sign-out-alt"></i> Logout
-                    </a>
-                {% else %}
-                    <button class="btn btn-primary follow-btn" data-user-id="{{ current_user.id }}">
-                        {% if is_following %}
-                            <i class="fas fa-user-minus"></i> Unfollow
-                        {% else %}
-                            <i class="fas fa-user-plus"></i> Follow
-                        {% endif %}
-                    </button>
-                {% endif %}
+            <div class="profile flex items-center gap-2">
+                <img src="{{ url_for('static', filename='profile_pics/' + current_user.profile_pic) if current_user.profile_pic else 'https://via.placeholder.com/40' }}"
+                    alt="Profile" class="w-10 h-10 rounded-full object-cover">
+                <span class="text-amber-200 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">{{ current_user.email }}</span>
             </div>
-        </div>
-        
-        <div class="videos-container">
-            <h2 class="videos-title">My Videos</h2>
-            
-            {% if videos %}
-            <div class="video-grid">
-                {% for video in videos %}
-                <div class="video-card">
-                    <div class="video-thumbnail">
-                        <video controls>
-                            <source src="{{ url_for('static', filename='videos/' + video.video_path) }}" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-                    <div class="video-info">
-                        <div class="video-caption">{{ video.caption }}</div>
-                        <div class="video-stats">
-                            <span><i class="fas fa-heart"></i> {{ video.like_count }} likes</span>
-                            <span><i class="fas fa-calendar-alt"></i> {{ video.created_at.split(' ')[0] }}</span>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="flex-1 p-4 lg:p-8">
+            <div class="profile-container max-w-5xl mx-auto">
+                <div class="profile-header bg-white/10 backdrop-blur-lg rounded-lg p-6 mb-8 flex flex-col lg:flex-row items-center gap-6">
+                    <img src="{{ url_for('static', filename='profile_pics/' + current_user.profile_pic) if current_user.profile_pic else 'https://via.placeholder.com/120' }}"
+                        alt="Profile" class="w-32 h-32 rounded-full object-cover border-4 border-amber-400">
+                    <div class="text-center lg:text-left">
+                        <h1 class="profile-name text-2xl font-bold text-amber-300">{{ current_user.email.split('@')[0] }}</h1>
+                        <div class="profile-stats flex gap-6 mt-4 justify-center lg:justify-start">
+                            <div class="stat-item text-center">
+                                <div class="stat-number text-xl font-bold text-amber-400">{{ total_likes }}</div>
+                                <div class="stat-label text-sm text-amber-200/70">Likes</div>
+                            </div>
+                            <div class="stat-item text-center">
+                                <div class="stat-number text-xl font-bold text-amber-400">{{ total_followers }}</div>
+                                <div class="stat-label text-sm text-amber-200/70">Followers</div>
+                            </div>
+                            <div class="stat-item text-center">
+                                <div class="stat-number text-xl font-bold text-amber-400">{{ videos|length }}</div>
+                                <div class="stat-label text-sm text-amber-200/70">Videos</div>
+                            </div>
+                        </div>
+                        <div class="profile-actions flex gap-4 mt-4 justify-center lg:justify-start flex-col lg:flex-row">
+                            {% if is_own_profile %}
+                                <a href="/upload" class="btn px-6 py-3 bg-amber-600 text-white font-semibold rounded-lg hover:bg-amber-700 transition-all duration-200 flex items-center gap-2">
+                                    <i class="fas fa-upload"></i> Upload Video
+                                </a>
+                                <a href="/logout" class="btn px-6 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition-all duration-200 flex items-center gap-2">
+                                    <i class="fas fa-sign-out-alt"></i> Logout
+                                </a>
+                            {% else %}
+                                <button class="btn px-6 py-3 bg-amber-600 text-white font-semibold rounded-lg hover:bg-amber-700 transition-all duration-200 flex items-center gap-2 follow-btn" data-user-id="{{ current_user.id }}">
+                                    {% if is_following %}
+                                        <i class="fas fa-user-minus"></i> Unfollow
+                                    {% else %}
+                                        <i class="fas fa-user-plus"></i> Follow
+                                    {% endif %}
+                                </button>
+                            {% endif %}
                         </div>
                     </div>
                 </div>
-                {% endfor %}
+
+                <div class="videos-container">
+                    <h2 class="videos-title text-xl font-semibold text-amber-300 mb-6 pb-2 border-b border-amber-500/30">My Videos</h2>
+                    {% if videos %}
+                    <div class="video-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {% for video in videos %}
+                        <div class="video-card bg-white/5 rounded-lg overflow-hidden shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-102">
+                            <div class="video-thumbnail">
+                                <video controls class="w-full aspect-video object-cover">
+                                    <source src="{{ url_for('static', filename='videos/' + video.video_path) }}" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="video-info p-4">
+                                <div class="video-caption font-semibold text-amber-200 line-clamp-2 mb-2">{{ video.caption }}</div>
+                                <div class="video-stats flex gap-4 text-sm text-amber-200/60">
+                                    <span><i class="fas fa-heart"></i> {{ video.like_count }} likes</span>
+                                    <span><i class="fas fa-calendar-alt"></i> {{ video.created_at.split(' ')[0] }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="no-videos text-center p-8 text-amber-200/60">
+                        <p>You haven't uploaded any videos yet.</p>
+                        {% if is_own_profile %}
+                        <a href="/upload" class="btn mt-4 inline-flex px-6 py-3 bg-amber-600 text-white font-semibold rounded-lg hover:bg-amber-700 transition-all duration-200">
+                            <i class="fas fa-upload mr-2"></i> Upload Your First Video
+                        </a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
             </div>
-            {% else %}
-            <div class="no-videos">
-                <p>You haven't uploaded any videos yet.</p>
-                {% if is_own_profile %}
-                <a href="/upload" class="btn btn-primary" style="margin-top: 1rem;">
-                    <i class="fas fa-upload"></i> Upload Your First Video
-                </a>
-                {% endif %}
-            </div>
-            {% endif %}
         </div>
     </div>
 
     <script>
-          // Follow button functionality
-    document.querySelector('.follow-btn')?.addEventListener('click', async function() {
-        const userId = this.dataset.userId;
-        const isFollowing = this.innerHTML.includes('Unfollow');
-        const button = this;
-        
-        try {
-            const response = await fetch('/toggle_follow', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ 
-                    creator_id: userId,
-                    action: isFollowing ? 'unfollow' : 'follow'
-                }),
-            });
+        // Follow button functionality
+        document.querySelector('.follow-btn')?.addEventListener('click', async function() {
+            const userId = this.dataset.userId;
+            const isFollowing = this.innerHTML.includes('Unfollow');
+            const button = this;
             
-            const data = await response.json();
-            
-            if (data.success) {
-                // Update button text and icon
-                if (data.action === 'followed') {
-                    button.innerHTML = '<i class="fas fa-user-minus"></i> Unfollow';
-                    button.classList.add('following');
-                } else {
-                    button.innerHTML = '<i class="fas fa-user-plus"></i> Follow';
-                    button.classList.remove('following');
-                }
+            try {
+                const response = await fetch('/toggle_follow', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        creator_id: userId,
+                        action: isFollowing ? 'unfollow' : 'follow'
+                    }),
+                });
                 
-                // Update follower count display
-                const followerCountElement = document.querySelector('.stat-item:nth-child(2) .stat-number');
-                followerCountElement.textContent = data.follower_count;
-            } else {
-                alert('Error: ' + (data.error || 'Failed to update follow status'));
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Update button text and icon
+                    if (data.action === 'followed') {
+                        button.innerHTML = '<i class="fas fa-user-minus"></i> Unfollow';
+                        button.classList.add('following');
+                    } else {
+                        button.innerHTML = '<i class="fas fa-user-plus"></i> Follow';
+                        button.classList.remove('following');
+                    }
+                    
+                    // Update follower count display
+                    const followerCountElement = document.querySelector('.stat-item:nth-child(2) .stat-number');
+                    followerCountElement.textContent = data.follower_count;
+                } else {
+                    alert('Error: ' + (data.error || 'Failed to update follow status'));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Network error - please try again');
             }
-        } catch (error) {
-            console.error('Error:', error);
-            alert('Network error - please try again');
-        }
-    });
+        });
     </script>
 </body>
 </html>
